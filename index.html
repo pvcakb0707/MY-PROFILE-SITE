@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>안기봉의 프로필입니다.</title>
+<meta name="description" content="안기봉 - (주)두비스 SI사업 부문장. 우리에프아이에스 SI사업 총괄PM, 은행/카드 차세대 시스템 및 비대면 디지털채널, 전용망구축사업 총괄PM 경력." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+
+<link rel="icon" type="image/png" href="assets/dobis-icon.png" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ["'Noto Sans KR'", "sans-serif"],
+        },
+        colors: {
+          brand: {
+            50: "#eef2ff",
+            100: "#e0e7ff",
+            200: "#c7d2fe",
+            300: "#a5b4fc",
+            400: "#818cf8",
+            500: "#6366f1",
+            600: "#4f46e5",
+            700: "#4338ca",
+            800: "#3730a3",
+            900: "#312e81",
+          },
+          dobis: {
+            400: "#38bdf8",
+            500: "#0ea5e9",
+            600: "#0284c7",
+          },
+        },
+        keyframes: {
+          fadeUp: {
+            "0%": { opacity: 0, transform: "translateY(24px)" },
+            "100%": { opacity: 1, transform: "translateY(0)" },
+          },
+          blob: {
+            "0%, 100%": { transform: "translate(0px, 0px) scale(1)" },
+            "33%": { transform: "translate(20px, -30px) scale(1.05)" },
+            "66%": { transform: "translate(-15px, 15px) scale(0.97)" },
+          },
+        },
+        animation: {
+          fadeUp: "fadeUp 0.8s ease-out forwards",
+          blob: "blob 12s infinite ease-in-out",
+        },
+      },
+    },
+  };
+</script>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased">
+
+<div id="top-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-dobis-400 to-brand-600 z-[60]" style="width:0%"></div>
+
+<header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+  <nav class="max-w-6xl mx-auto px-6 lg:px-8 flex items-center justify-between py-3">
+    <a href="#home" class="flex items-center gap-3">
+      <span class="h-10 w-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center p-1.5">
+        <img src="assets/dobis-icon.png" alt="두비스 로고" class="h-full w-full object-contain" />
+      </span>
+      <span class="leading-tight">
+        <span class="block text-white font-bold text-base">안기봉</span>
+        <span class="block text-slate-400 text-[11px] tracking-wide">(주)두비스 · SI사업 부문장</span>
+      </span>
+    </a>
+    <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+      <li><a href="#about" class="nav-link hover:text-white transition-colors">소개</a></li>
+      <li><a href="#values" class="nav-link hover:text-white transition-colors">핵심가치</a></li>
+      <li><a href="#skills" class="nav-link hover:text-white transition-colors">기술스택</a></li>
+      <li><a href="#projects" class="nav-link hover:text-white transition-colors">프로젝트</a></li>
+      <li><a href="#contact" class="nav-link hover:text-white transition-colors">연락처</a></li>
+    </ul>
+    <a href="#contact" class="hidden md:inline-flex items-center rounded-full bg-brand-600 hover:bg-brand-500 transition-colors px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-brand-600/20">
+      문의하기
+    </a>
+    <button id="menu-btn" class="md:hidden text-slate-200 p-2" aria-label="메뉴 열기">
+      <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg id="menu-icon-close" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </nav>
+  <div id="mobile-menu" class="md:hidden hidden bg-slate-900/95 backdrop-blur border-t border-white/10">
+    <ul class="flex flex-col px-6 py-4 gap-4 text-slate-200 font-medium">
+      <li><a href="#about" class="mobile-nav-link block py-1">소개</a></li>
+      <li><a href="#values" class="mobile-nav-link block py-1">핵심가치</a></li>
+      <li><a href="#skills" class="mobile-nav-link block py-1">기술스택</a></li>
+      <li><a href="#projects" class="mobile-nav-link block py-1">프로젝트</a></li>
+      <li><a href="#contact" class="mobile-nav-link block py-1">연락처</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section id="home" class="relative overflow-hidden min-h-screen flex items-center pt-24">
+    <div class="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-dobis-500/25 blur-3xl animate-blob"></div>
+    <div class="pointer-events-none absolute top-40 -right-24 h-96 w-96 rounded-full bg-brand-500/20 blur-3xl animate-blob" style="animation-delay:4s"></div>
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.06)_1px,transparent_0)] [background-size:32px_32px]"></div>
+
+    <div class="relative max-w-6xl mx-auto px-6 lg:px-8 py-20 w-full">
+      <div class="reveal inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 mb-6">
+        <img src="assets/dobis-icon.png" alt="" class="h-4 w-4" />
+        <span class="text-xs font-semibold text-slate-300 tracking-wide">(주)두비스 · Do Business &amp; Service</span>
+      </div>
+      <h1 class="reveal text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">
+        (주)두비스 SI사업부문장 안기봉입니다.<span class="text-dobis-400">
+      </h1>
+      <p class="reveal max-w-2xl text-lg text-slate-400 leading-relaxed mb-10">
+        우리에프아이에스 SI사업 총괄PM으로서 은행·카드 차세대 시스템과 비대면 디지털채널,<br class="hidden sm:block" />
+        전용망 구축사업을 총괄해온 IT 수행 전문가입니다.
+      </p>
+      <div class="reveal flex flex-wrap gap-4">
+        <a href="#projects" class="inline-flex items-center gap-2 rounded-full bg-brand-600 hover:bg-brand-500 transition-colors px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-600/30">
+          프로젝트 보기
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+        </a>
+        <a href="#contact" class="inline-flex items-center gap-2 rounded-full border border-white/15 hover:border-white/30 hover:bg-white/5 transition-colors px-6 py-3 text-sm font-semibold text-white">
+          연락하기
+        </a>
+      </div>
+
+      <div class="reveal mt-16 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl">
+        <div>
+          <p class="text-2xl sm:text-3xl font-black text-white">총괄PM</p>
+          <p class="text-sm text-slate-500 mt-1">SI사업 총괄PM</p>
+        </div>
+        <div>
+          <p class="text-2xl sm:text-3xl font-black text-white">차세대</p>
+          <p class="text-sm text-slate-500 mt-1">은행·카드 시스템</p>
+        </div>
+        <div>
+          <p class="text-2xl sm:text-3xl font-black text-white">디지털채널</p>
+          <p class="text-sm text-slate-500 mt-1">비대면 채널 구축</p>
+        </div>
+        <div>
+          <p class="text-2xl sm:text-3xl font-black text-white">전용망</p>
+          <p class="text-sm text-slate-500 mt-1">구축사업 총괄</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="relative py-24 border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8">
+      <div class="reveal max-w-xl mb-14">
+        <span class="text-dobis-400 text-sm font-semibold tracking-wide">ABOUT ME</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3">소개</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-10 items-start">
+        <div class="reveal lg:col-span-3 rounded-2xl border border-white/10 bg-white/[0.03] p-8 sm:p-10">
+          <p class="text-slate-300 leading-8 text-base sm:text-lg">
+            <span class="text-white font-semibold">(주)두비스 SI사업 부문장</span>으로서 조직의 SI 사업 전반을 이끌고 있으며,
+            <span class="text-white font-semibold">우리에프아이에스 SI사업 총괄PM</span>으로 다수의 금융 IT 프로젝트를 수행한 경험을 보유하고 있습니다.
+          </p>
+          <p class="text-slate-300 leading-8 text-base sm:text-lg mt-5">
+            은행·카드 <span class="text-white font-semibold">차세대 시스템</span> 구축, <span class="text-white font-semibold">비대면 디지털채널</span> 사업,
+            <span class="text-white font-semibold">전용망 구축사업</span>의 <span class="text-white font-semibold">총괄 PM</span>을 수행하며
+            대형 금융 IT 프로젝트를 성공적으로 이끌어온 풍부한 IT 수행 역량을 갖추고 있습니다.
+          </p>
+        </div>
+
+        <div class="reveal lg:col-span-2 flex flex-col gap-4">
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 hover:border-dobis-500/40 transition-colors">
+            <h3 class="text-white font-semibold mb-1">SI사업 부문장</h3>
+            <p class="text-slate-400 text-sm leading-6">(주)두비스 SI사업부문 총괄</p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 hover:border-dobis-500/40 transition-colors">
+            <h3 class="text-white font-semibold mb-1">SI사업 총괄PM</h3>
+            <p class="text-slate-400 text-sm leading-6">우리에프아이에스 SI사업 총괄PM 수행</p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 hover:border-dobis-500/40 transition-colors">
+            <h3 class="text-white font-semibold mb-1">총괄 PM</h3>
+            <p class="text-slate-400 text-sm leading-6">차세대 시스템 · 비대면 디지털채널 · 전용망 구축</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values (DOBIS) -->
+  <section id="values" class="relative py-24 border-t border-white/5 bg-white/[0.015] overflow-hidden">
+    <div class="pointer-events-none absolute top-0 right-0 h-72 w-72 rounded-full bg-dobis-500/10 blur-3xl"></div>
+    <div class="max-w-6xl mx-auto px-6 lg:px-8 relative">
+      <div class="reveal max-w-xl mb-14">
+        <span class="text-dobis-400 text-sm font-semibold tracking-wide">CORE VALUE</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3">두비스가 지향하는 가치</h2>
+      </div>
+
+      <div class="reveal rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8 mb-10 inline-flex items-center gap-4">
+        <img src="assets/dobis-logo.png" alt="(주)두비스 - Do business & service" class="h-10 sm:h-12 w-auto" />
+      </div>
+
+      <p class="reveal max-w-3xl text-slate-400 leading-7 mb-12">
+        (주)두비스의 사명 <span class="text-white font-semibold">"Do Business &amp; Service"</span>는 고객의 비즈니스를 실현하는 최고의 서비스를 제공한다는 의미를 담고 있습니다.
+        저 역시 이 가치를 바탕으로, 고객의 비즈니스 목표를 최우선으로 이해하고 신뢰할 수 있는 서비스로 프로젝트를 완수하는 것을 원칙으로 삼고 있습니다.
+      </p>
+
+      <div class="grid sm:grid-cols-3 gap-6">
+        <div class="reveal rounded-2xl border border-white/10 bg-white/[0.03] p-7 hover:-translate-y-1 hover:border-dobis-500/40 transition-all duration-300">
+          <div class="h-11 w-11 rounded-xl bg-dobis-500/10 flex items-center justify-center text-dobis-400 font-black mb-4">Do</div>
+          <h3 class="text-white font-bold text-lg mb-2">실행력</h3>
+          <p class="text-slate-400 text-sm leading-6">대형 IT 프로젝트를 끝까지 완수하는 강한 추진력과 총괄 PM으로서의 실행 역량.</p>
+        </div>
+        <div class="reveal rounded-2xl border border-white/10 bg-white/[0.03] p-7 hover:-translate-y-1 hover:border-dobis-500/40 transition-all duration-300">
+          <div class="h-11 w-11 rounded-xl bg-dobis-500/10 flex items-center justify-center text-dobis-400 font-black mb-4">Bs</div>
+          <h3 class="text-white font-bold text-lg mb-2">비즈니스 이해</h3>
+          <p class="text-slate-400 text-sm leading-6">은행·카드 업무 도메인에 대한 깊은 이해를 바탕으로 한 비즈니스 중심의 시스템 설계.</p>
+        </div>
+        <div class="reveal rounded-2xl border border-white/10 bg-white/[0.03] p-7 hover:-translate-y-1 hover:border-dobis-500/40 transition-all duration-300">
+          <div class="h-11 w-11 rounded-xl bg-dobis-500/10 flex items-center justify-center text-dobis-400 font-black mb-4">Sv</div>
+          <h3 class="text-white font-bold text-lg mb-2">서비스 마인드</h3>
+          <p class="text-slate-400 text-sm leading-6">고객 만족을 최우선으로 하는 신뢰 기반의 서비스 제공과 안정적인 운영 지원.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="relative py-24 border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8">
+      <div class="reveal max-w-xl mb-14">
+        <span class="text-dobis-400 text-sm font-semibold tracking-wide">SKILLS</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3">기술 스택</h2>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
+        <div class="reveal skill-card group rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center hover:-translate-y-1 hover:border-dobis-500/40 transition-all duration-300">
+          <div class="mx-auto mb-3 h-24 w-24 rounded-xl bg-dobis-500/10 flex items-center justify-center text-dobis-400 font-bold text-4xl group-hover:bg-dobis-500/20 transition-colors">PL</div>
+          <p class="text-slate-200 font-semibold text-[28px]">PL/I</p>
+        </div>
+        <div class="reveal skill-card group rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center hover:-translate-y-1 hover:border-dobis-500/40 transition-all duration-300">
+          <div class="mx-auto mb-3 h-24 w-24 rounded-xl bg-dobis-500/10 flex items-center justify-center text-dobis-400 font-bold text-4xl group-hover:bg-dobis-500/20 transition-colors">CB</div>
+          <p class="text-slate-200 font-semibold text-[28px]">Cobol</p>
+        </div>
+        <div class="reveal skill-card group rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center hover:-translate-y-1 hover:border-dobis-500/40 transition-all duration-300">
+          <div class="mx-auto mb-3 h-24 w-24 rounded-xl bg-dobis-500/10 flex items-center justify-center text-dobis-400 font-bold text-4xl group-hover:bg-dobis-500/20 transition-colors">H5</div>
+          <p class="text-slate-200 font-semibold text-[28px]">HTML</p>
+        </div>
+        <div class="reveal skill-card group rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center hover:-translate-y-1 hover:border-dobis-500/40 transition-all duration-300">
+          <div class="mx-auto mb-3 h-24 w-24 rounded-xl bg-dobis-500/10 flex items-center justify-center text-dobis-400 font-bold text-4xl group-hover:bg-dobis-500/20 transition-colors">C3</div>
+          <p class="text-slate-200 font-semibold text-[28px]">CSS</p>
+        </div>
+        <div class="reveal skill-card group rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-center hover:-translate-y-1 hover:border-dobis-500/40 transition-all duration-300">
+          <div class="mx-auto mb-3 h-24 w-24 rounded-xl bg-dobis-500/10 flex items-center justify-center text-dobis-400 font-bold text-4xl group-hover:bg-dobis-500/20 transition-colors">JS</div>
+          <p class="text-slate-200 font-semibold text-[28px]">JavaScript</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="relative py-24 border-t border-white/5 bg-white/[0.015]">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8">
+      <div class="reveal max-w-xl mb-14">
+        <span class="text-dobis-400 text-sm font-semibold tracking-wide">PROJECTS</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3">프로젝트 &amp; 포트폴리오</h2>
+        <p class="text-slate-400 mt-4 leading-7">주요 수행 프로젝트 및 경력 하이라이트입니다.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="reveal project-card group rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden hover:border-dobis-500/40 hover:-translate-y-1 transition-all duration-300">
+          <div class="h-36 bg-gradient-to-br from-dobis-600/40 to-brand-900/40 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-dobis-300/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v18M3 9h18M3 15h18M15 3v18" /></svg>
+          </div>
+          <div class="p-6">
+            <span class="text-xs font-semibold text-dobis-400">SI사업 총괄PM</span>
+            <h3 class="text-white font-bold text-lg mt-2 mb-2">은행·카드 차세대 시스템 구축</h3>
+            <p class="text-slate-400 text-sm leading-6">우리에프아이에스 SI사업 총괄PM으로서 은행 및 카드업무 차세대 시스템 구축 사업을 리딩.</p>
+          </div>
+        </article>
+
+        <article class="reveal project-card group rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden hover:border-dobis-500/40 hover:-translate-y-1 transition-all duration-300">
+          <div class="h-36 bg-gradient-to-br from-dobis-600/40 to-brand-900/40 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-dobis-300/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 16h4m10 0h4" /></svg>
+          </div>
+          <div class="p-6">
+            <span class="text-xs font-semibold text-dobis-400">총괄 PM</span>
+            <h3 class="text-white font-bold text-lg mt-2 mb-2">비대면 디지털채널 구축</h3>
+            <p class="text-slate-400 text-sm leading-6">비대면 디지털채널 구축 사업을 총괄하며, 고객 접점 디지털 전환 프로젝트를 성공적으로 완수.</p>
+          </div>
+        </article>
+
+        <article class="reveal project-card group rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden hover:border-dobis-500/40 hover:-translate-y-1 transition-all duration-300">
+          <div class="h-36 bg-gradient-to-br from-dobis-600/40 to-brand-900/40 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-dobis-300/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20l9-5-9-5-9 5 9 5z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 12L3 7l9-5 9 5-9 5z" /></svg>
+          </div>
+          <div class="p-6">
+            <span class="text-xs font-semibold text-dobis-400">총괄 PM</span>
+            <h3 class="text-white font-bold text-lg mt-2 mb-2">전용망 구축 사업</h3>
+            <p class="text-slate-400 text-sm leading-6">금융권 전용망 구축사업의 총괄 PM으로서 안정적인 네트워크 인프라 구축을 주도.</p>
+          </div>
+        </article>
+
+        <article class="reveal project-card group rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden hover:border-dobis-500/40 hover:-translate-y-1 transition-all duration-300">
+          <div class="h-36 bg-gradient-to-br from-dobis-600/40 to-brand-900/40 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-dobis-300/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 6h18M3 14h18M3 18h18" /></svg>
+          </div>
+          <div class="p-6">
+            <span class="text-xs font-semibold text-dobis-400">총괄PM</span>
+            <h3 class="text-white font-bold text-lg mt-2 mb-2">우리에프아이에스 SI사업</h3>
+            <p class="text-slate-400 text-sm leading-6">우리에프아이에스 SI사업 총괄PM으로서 다수의 금융 IT 프로젝트를 성공적으로 수행.</p>
+          </div>
+        </article>
+
+        <article class="reveal project-card group rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden hover:border-dobis-500/40 hover:-translate-y-1 transition-all duration-300">
+          <div class="h-36 bg-gradient-to-br from-dobis-600/40 to-brand-900/40 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-dobis-300/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-2.13a4 4 0 10-4-4 4 4 0 004 4z" /></svg>
+          </div>
+          <div class="p-6">
+            <span class="text-xs font-semibold text-dobis-400">SI사업 부문장</span>
+            <h3 class="text-white font-bold text-lg mt-2 mb-2">(주)두비스 SI 사업 총괄</h3>
+            <p class="text-slate-400 text-sm leading-6">SI사업 부문장으로서 조직의 사업 전략 수립 및 다수의 IT 프로젝트를 총괄 관리.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="relative py-24 border-t border-white/5 overflow-hidden">
+    <div class="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 h-80 w-80 rounded-full bg-dobis-500/20 blur-3xl"></div>
+    <div class="relative max-w-3xl mx-auto px-6 lg:px-8 text-center">
+      <span class="reveal text-dobis-400 text-sm font-semibold tracking-wide">CONTACT</span>
+      <h2 class="reveal text-3xl sm:text-4xl font-extrabold text-white mt-3 mb-4">언제든 편하게 연락 주세요</h2>
+      <p class="reveal text-slate-400 mb-10 leading-7">프로젝트 제안이나 협업 문의는 아래 이메일 또는 휴대폰으로 연락해 주시기 바랍니다.</p>
+
+      <div class="grid sm:grid-cols-2 gap-4 text-left">
+        <div class="reveal flex flex-col sm:flex-row items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+          <div class="h-12 w-12 rounded-xl bg-dobis-500/10 flex items-center justify-center text-dobis-400 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+          </div>
+          <div class="flex-1 text-center sm:text-left">
+            <p class="text-xs text-slate-500 mb-0.5">EMAIL</p>
+            <p id="contact-email" class="text-white font-semibold break-all">pvcakb0707@edobs.co.kr</p>
+          </div>
+          <button class="copy-btn mt-2 sm:mt-0 shrink-0 inline-flex items-center gap-2 rounded-full bg-brand-600 hover:bg-brand-500 transition-colors px-5 py-2.5 text-sm font-semibold text-white" data-copy-target="contact-email" data-default-label="복사" data-copied-label="복사 완료!">
+            <span class="copy-btn-text">복사</span>
+          </button>
+        </div>
+
+        <div class="reveal flex flex-col sm:flex-row items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+          <div class="h-12 w-12 rounded-xl bg-dobis-500/10 flex items-center justify-center text-dobis-400 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.05 11.05 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+          </div>
+          <div class="flex-1 text-center sm:text-left">
+            <p class="text-xs text-slate-500 mb-0.5">PHONE</p>
+            <p id="contact-phone" class="text-white font-semibold">010-2275-4487</p>
+          </div>
+          <button class="copy-btn mt-2 sm:mt-0 shrink-0 inline-flex items-center gap-2 rounded-full bg-brand-600 hover:bg-brand-500 transition-colors px-5 py-2.5 text-sm font-semibold text-white" data-copy-target="contact-phone" data-default-label="복사" data-copied-label="복사 완료!">
+            <span class="copy-btn-text">복사</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-white/5 py-10">
+  <div class="max-w-6xl mx-auto px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-5">
+    <div class="rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 inline-flex items-center">
+      <img src="assets/dobis-logo.png" alt="(주)두비스 - Do business & service" class="h-6 w-auto" />
+    </div>
+    <div class="text-sm text-slate-500 text-center sm:text-right">
+      <p>&copy; <span id="year"></span> 안기봉. All rights reserved.</p>
+      <p>(주)두비스 SI사업 부문장</p>
+    </div>
+  </div>
+</footer>
+
+<button id="scroll-top-btn" aria-label="맨 위로" class="fixed bottom-6 right-6 z-40 h-11 w-11 rounded-full bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-brand-600/30 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" /></svg>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
